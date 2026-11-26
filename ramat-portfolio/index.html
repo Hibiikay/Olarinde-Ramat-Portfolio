@@ -1,28 +1,157 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Olarinde Ramat's professional portfolio showcasing administration, operations, reporting, data, automation and digital systems."><title>Olarinde Ramat | Portfolio</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="navbar"><a href="index.html" class="logo">Ramat<span>.</span></a><nav id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a><a href="admin/admin.html">Admin Login</a></nav><button id="menuButton" class="menu-button" aria-label="Open navigation">☰</button></header>
-<main><section class="hero section"><div class="hero-content"><p class="eyebrow">ADMINISTRATION • OPERATIONS • REPORTING • DATA • AUTOMATION • PROJECT MANAGEMENT</p><h1>I turn data and everyday processes into <span>useful systems.</span></h1><p class="hero-text">I'm Olarinde Ramat, an Administration and Operations professional with experience in reporting, data management, process automation, project coordination, and digital systems for nonprofit and organizational operations.</p><div class="hero-buttons"><a href="projects.html" class="button primary">Explore My Work</a><a href="contact.html" class="button secondary">Get In Touch</a></div></div><div class="hero-profile"><img src="images/profile.jpg" alt="Olarinde Ramat, portfolio profile photo"></div></section><section class="section"><div class="about-grid"><div><p class="eyebrow">A PRACTICAL APPROACH</p><h2>Turning everyday challenges into clearer systems.</h2><p>My work combines administration, operations, reporting, data management and technology to make organizational work more structured and visible.</p><a href="about.html" class="button secondary">More About Me</a></div><div class="about-highlights"><div class="highlight"><strong id="projectCount">0</strong><span>Projects</span></div><div class="highlight"><strong id="skillCount">0</strong><span>Skills & Tools</span></div><div class="highlight"><strong>3+</strong><span>Years Experience</span></div><div class="highlight"><strong>Systems</strong><span>Built for real workflows</span></div></div></div>
-<section class="section cv-section" id="my-cv">
-  <div class="cv-content">
-    <p class="eyebrow">MY PROFESSIONAL PROFILE</p>
-    <h2>My Curriculum Vitae</h2>
-    <p>
-      Explore my experience in administration, operations, data management,
-      reporting, process automation and project coordination.
-      View or download my latest CV below.
-    </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Olarinde Ramat's professional portfolio showcasing administration, operations, reporting, data, automation and digital systems.">
+  <title>Olarinde Ramat | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-    <div class="hero-buttons">
-      <a id="viewCVButton" href="#" class="button primary"
-         target="_blank" rel="noopener" hidden>
-        View CV
-      </a>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Olarinde Ramat Home">Ramat<span>.</span></a>
 
-      <a id="downloadCVButton" href="#" class="button secondary" hidden>
-        Download CV
-      </a>
+      <nav id="navMenu" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html" class="">About</a>
+        <a href="projects.html" class="">Projects</a>
+        <a href="skills.html" class="">Skills</a>
+        <a href="experience.html" class="">Experience</a>
+        <a href="contact.html" class="">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html" class="button primary nav-cta">Let's Talk</a>
+        <button id="menuButton" class="menu-button" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <p id="cvStatus" role="status">Loading my latest CV…</p>
-  </div>
-</section>
-</section></main><footer><p>© <span id="year"></span> Olarinde Ramat. All rights reserved.</p></footer><script src="script.js"></script></body></html>
+  <main id="mainContent">
+    <section class="hero section">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to Operations, Data &amp; Systems Roles</span>
+        </div>
+        <p class="eyebrow">ADMINISTRATION • OPERATIONS • REPORTING • DATA • AUTOMATION</p>
+        <h1>I turn data and everyday processes into <span>useful systems.</span></h1>
+        <p class="hero-text">I'm Olarinde Ramat, an Administration and Operations professional with experience in reporting, data management, process automation, project coordination, and digital systems for nonprofit and organizational operations.</p>
+        <div class="hero-buttons">
+          <a href="projects.html" class="button primary">
+            <span>Explore My Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="contact.html" class="button secondary">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-profile">
+        <div class="profile-frame">
+          <img src="images/profile.jpg" alt="Olarinde Ramat, Administration and Operations Lead">
+        </div>
+        <div class="profile-badge">
+          <span class="badge-icon" aria-hidden="true">⚡</span>
+          <div>
+            <strong>Operations &amp; Data</strong>
+            <span>Systems &amp; Workflow Automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">A PRACTICAL APPROACH</p>
+          <h2>Turning everyday challenges into clearer systems.</h2>
+          <p class="lead-muted">My work combines administration, operations, reporting, data management and technology to make organizational work more structured and visible.</p>
+          <a href="about.html" class="button secondary">More About Me</a>
+        </div>
+
+        <div class="about-highlights">
+          <a href="projects.html" class="highlight">
+            <strong id="projectCount">—</strong>
+            <span>Published Projects</span>
+          </a>
+          <a href="skills.html" class="highlight">
+            <strong id="skillCount">—</strong>
+            <span>Skills &amp; Tools</span>
+          </a>
+          <a href="experience.html" class="highlight">
+            <strong>3+</strong>
+            <span>Years Experience</span>
+          </a>
+          <div class="highlight">
+            <strong>Systems</strong>
+            <span>Built for real workflows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cv-section" id="my-cv">
+      <div class="cv-card">
+        <div class="cv-content">
+          <p class="eyebrow">MY PROFESSIONAL PROFILE</p>
+          <h2>My Curriculum Vitae</h2>
+          <p>
+            Explore my experience in administration, operations, data management,
+            reporting, process automation and project coordination.
+            View or download my latest CV below.
+          </p>
+
+          <div class="hero-buttons">
+            <a id="viewCVButton" href="#" class="button primary" target="_blank" rel="noopener noreferrer" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <span>View CV</span>
+            </a>
+
+            <a id="downloadCVButton" href="#" class="button secondary" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          <p id="cvStatus" class="cv-status" role="status">Loading my latest CV…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Ramat<span>.</span></a>
+        <p>Administration, operations, reporting, data management, and digital workflow systems.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Olarinde Ramat. All rights reserved.</p>
+      <a href="admin/admin.html" class="footer-admin-link">Admin Portal</a>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

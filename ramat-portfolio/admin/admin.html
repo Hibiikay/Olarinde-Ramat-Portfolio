@@ -1,554 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Ramat Portfolio Admin Dashboard"
-    >
-
-    <title>
-        Ramat Portfolio | Admin
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="admin.css"
-    >
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ramat Portfolio Admin Dashboard">
+  <title>Ramat Portfolio | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
 </head>
-
-
 <body>
 
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-<!-- LOGIN -->
-
-<div
-    id="loginScreen"
-    class="screen"
->
-
+  <!-- LOGIN -->
+  <div id="loginScreen" class="screen">
     <div class="login-card">
+      <div class="brand">Ramat<span>.</span></div>
+      <p class="eyebrow">PORTFOLIO ADMIN</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your projects, skills, experience, and CV.</p>
 
-        <div class="brand">
-            Ramat<span>.</span>
-        </div>
+      <form id="loginForm">
+        <label for="username">
+          Username
+          <input id="username" type="text" autocomplete="username" placeholder="Enter admin username" required>
+        </label>
 
-        <p class="eyebrow">
-            PORTFOLIO ADMIN
-        </p>
+        <label for="password">
+          Password
+          <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        </label>
 
-        <h1>
-            Welcome back
-        </h1>
+        <button class="button primary full" type="submit" id="loginSubmitBtn">Sign In</button>
+        <p id="loginMessage" class="form-message" role="alert"></p>
+      </form>
 
-        <p class="muted">
-            Sign in to manage your portfolio.
-        </p>
-
-
-        <form id="loginForm">
-
-            <label>
-
-                Username
-
-                <input
-                    id="username"
-                    type="text"
-                    autocomplete="username"
-                    required
-                >
-
-            </label>
-
-
-            <label>
-
-                Password
-
-                <input
-                    id="password"
-                    type="password"
-                    autocomplete="current-password"
-                    required
-                >
-
-            </label>
-
-
-            <button
-                class="button primary full"
-                type="submit"
-            >
-                Sign In
-            </button>
-
-
-            <p
-                id="loginMessage"
-                class="form-message"
-            ></p>
-
-        </form>
-
+      <a href="../index.html" class="back-to-site">← Return to Public Portfolio</a>
     </div>
+  </div>
 
-</div>
-
-
-
-<!-- ADMIN APP -->
-
-<div
-    id="adminApp"
-    class="admin-app hidden"
->
-
+  <!-- ADMIN APP -->
+  <div id="adminApp" class="admin-app hidden">
 
     <!-- SIDEBAR -->
-
-    <aside
-        id="sidebar"
-        class="admin-sidebar"
-    >
-
-        <div class="sidebar-brand">
-
-            <div class="brand">
-                Ramat<span>.</span>
-            </div>
-
-            <button
-                id="closeSidebar"
-                class="icon-button mobile-only"
-                type="button"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <nav class="admin-nav">
-
-            <button
-                class="nav-item active"
-                data-view="dashboard"
-            >
-                Dashboard
-            </button>
-
-
-            <button
-                class="nav-item"
-                data-view="projects"
-            >
-                Projects
-            </button>
-
-            <button 
-                class="nav-item" 
-                data-view="certifications"  
-            >
-                Certifications
-            </button>
-
-
-            <button
-                class="nav-item"
-                data-view="skills"
-            >
-                Skills
-            </button>
-
-
-            <button
-                class="nav-item"
-                data-view="experience"
-            >
-                Experience
-            </button>
-
-
-            
-            <button class="nav-item" data-view="cv">
-            Manage CV
-            </button>
-
-
-        </nav>
-
-
-        <div class="sidebar-bottom">
-
-            <a
-                href="../index.html"
-                target="_blank"
-                class="view-site"
-            >
-                View Portfolio ↗
-            </a>
-
-
-            <button
-                id="logoutButton"
-                class="logout-button"
-                type="button"
-            >
-                Log Out
-            </button>
-
-        </div>
-
-    </aside>
-
-
-
-    <div
-        id="sidebarOverlay"
-        class="sidebar-overlay"
-    ></div>
-
-
-
-    <!-- MAIN -->
-
-    <main class="admin-main">
-
-
-        <header class="topbar">
-
-            <button
-                id="openSidebar"
-                class="icon-button mobile-only"
-                type="button"
-            >
-                ☰
-            </button>
-
-
-            <div>
-
-                <p class="eyebrow">
-                    PORTFOLIO MANAGEMENT
-                </p>
-
-                <h1 id="pageTitle">
-                    Dashboard
-                </h1>
-
-            </div>
-
-
-            <div
-                id="topbarUser"
-                class="topbar-user"
-            ></div>
-
-        </header>
-
-
-
-        <!-- DASHBOARD -->
-
-        <section
-            id="dashboardView"
-            class="view active-view"
-        >
-
-            <div
-                id="statsGrid"
-                class="stats-grid"
-            ></div>
-
-
-            <div class="content-card">
-
-                <div class="card-header">
-
-                    <div>
-
-                        <p class="eyebrow">
-                            RECENT WORK
-                        </p>
-
-                        <h2>
-                            Projects
-                        </h2>
-
-                    </div>
-
-
-                    <button
-                        class="button primary"
-                        data-open-form="project"
-                    >
-                        + Add Project
-                    </button>
-
-                </div>
-
-
-                <div
-                    id="dashboardProjects"
-                    class="table-wrap"
-                ></div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- PROJECTS -->
-
-        <section
-            id="projectsView"
-            class="view"
-        >
-
-            <div class="content-card">
-
-                <div class="card-header">
-
-                    <div>
-
-                        <p class="eyebrow">
-                            PORTFOLIO
-                        </p>
-
-                        <h2>
-                            Manage Projects
-                        </h2>
-
-                    </div>
-
-
-                    <button
-                        class="button primary"
-                        data-open-form="project"
-                    >
-                        + Add Project
-                    </button>
-
-                </div>
-
-
-                <div
-                    id="projectsTable"
-                    class="table-wrap"
-                ></div>
-
-            </div>
-
-        </section>
-
-        <!-- CERTIFICATIONS -->
-        <section id="certificationsView" class="view">
-            <div class="content-card">
-              <div class="card-header">
-                <div>
-                    <p class="eyebrow">PROFESSIONAL DEVELOPMENT</p>
-                    <h2>Manage Certifications</h2>
-                </div>
-                <button
-                    class="button primary"
-                    type="button"
-                    onclick="openForm('certification')"
-                >
-                    Add Certification
-                </button>
-               </div>
-
-                <p>Add, update, and remove certificates displayed on your About page.</p>
-                <div id="certificationsTable"></div>
-            </div>
-            </section> 
-
-
-        
-        <!-- CV MANAGEMENT VIEW -->
-        <section id="cvView" class="view">
-        <div class="content-card" id="cvManagement">
-            <div class="card-header">
-            <div>
-                <p class="eyebrow">PROFESSIONAL PROFILE</p>
-                <h2>Manage My CV</h2>
-            </div>
-            </div>
-
-            <p>Upload a new PDF to replace the CV displayed on your home page.</p>
-
-            <form id="cvUploadForm">
-            <label for="cvFile">Choose your latest CV (PDF, maximum 5 MB)</label>
-            <input
-                type="file"
-                id="cvFile"
-                accept="application/pdf,.pdf"
-                required
-            />
-
-            <button type="submit" id="uploadCVButton" class="button primary">
-                Upload New CV
-            </button>
-            </form>
-
-            <p id="adminCVStatus" role="status"></p>
-
-            <p>
-            <a
-                id="adminViewCV"
-                href="#"
-                target="_blank"
-                rel="noopener"
-                hidden
-            >View currently published CV</a>
-            </p>
-        </div>
-        </section>
-
-
-
-
-        <!-- SKILLS -->
-
-        <section
-            id="skillsView"
-            class="view"
-        >
-
-            <div class="content-card">
-
-                <div class="card-header">
-
-                    <div>
-
-                        <p class="eyebrow">
-                            TOOLKIT
-                        </p>
-
-                        <h2>
-                            Manage Skills
-                        </h2>
-
-                    </div>
-
-
-                    <button
-                        class="button primary"
-                        data-open-form="skill"
-                    >
-                        + Add Skill
-                    </button>
-
-                </div>
-
-
-                <div
-                    id="skillsTable"
-                    class="table-wrap"
-                ></div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- EXPERIENCE -->
-
-        <section
-            id="experienceView"
-            class="view"
-        >
-
-            <div class="content-card">
-
-                <div class="card-header">
-
-                    <div>
-
-                        <p class="eyebrow">
-                            CAREER
-                        </p>
-
-                        <h2>
-                            Manage Experience
-                        </h2>
-
-                    </div>
-
-
-                    <button
-                        class="button primary"
-                        data-open-form="experience"
-                    >
-                        + Add Experience
-                    </button>
-
-                </div>
-
-
-                <div
-                    id="experienceTable"
-                    class="table-wrap"
-                ></div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-</div>
-
-
-
-<!-- MODAL -->
-
-<div
-    id="modal"
-    class="modal hidden"
-    aria-hidden="true"
->
-
-    <div
-        class="modal-overlay"
-        data-close-modal
-    ></div>
-
-
-    <div class="modal-card">
-
-        <button
-            id="closeModal"
-            class="close-modal"
-            type="button"
-        >
-            ×
+    <aside id="sidebar" class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand">Ramat<span>.</span></div>
+        <button id="closeSidebar" class="icon-button mobile-only" type="button" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin Navigation">
+        <button class="nav-item active" type="button" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
         </button>
 
+        <button class="nav-item" type="button" data-view="projects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Projects</span>
+        </button>
 
-        <div id="modalBody"></div>
+        <button class="nav-item" type="button" data-view="certifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          <span>Certifications</span>
+        </button>
 
+        <button class="nav-item" type="button" data-view="skills">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Skills</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="experience">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span>Experience</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="cv">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Manage CV</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="view-site">
+          <span>View Public Site</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="logoutButton" class="logout-button" type="button">
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebar" class="icon-button mobile-only" type="button" aria-label="Open menu">☰</button>
+          <div>
+            <p class="eyebrow">PORTFOLIO MANAGEMENT</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="refreshDataBtn" class="button secondary small-btn" type="button" title="Refresh data from Google Sheets">
+            ↻ Refresh
+          </button>
+          <div id="topbarUser" class="topbar-user">Admin</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardView" class="view active-view">
+        <div id="statsGrid" class="stats-grid"></div>
+
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">RECENT WORK</p>
+              <h2>Projects Overview</h2>
+            </div>
+            <button class="button primary" type="button" data-open-form="project">+ Add Project</button>
+          </div>
+          <div id="dashboardProjects" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projectsView" class="view">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">PORTFOLIO</p>
+              <h2>Manage Projects</h2>
+            </div>
+            <div class="header-controls">
+              <input id="adminProjectSearch" class="table-search" type="search" placeholder="Search projects..." aria-label="Search projects">
+              <button class="button primary" type="button" data-open-form="project">+ Add Project</button>
+            </div>
+          </div>
+          <div id="projectsTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certificationsView" class="view">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">PROFESSIONAL DEVELOPMENT</p>
+              <h2>Manage Certifications</h2>
+            </div>
+            <button class="button primary" type="button" data-open-form="certification">+ Add Certification</button>
+          </div>
+          <p class="card-subtext">Add, update, and remove certificates displayed on your About page.</p>
+          <div id="certificationsTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- CV MANAGEMENT VIEW -->
+      <section id="cvView" class="view">
+        <div class="content-card" id="cvManagement">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">PROFESSIONAL PROFILE</p>
+              <h2>Manage My CV</h2>
+            </div>
+          </div>
+
+          <p class="card-subtext">Upload a new PDF to replace the CV displayed on your Home and About pages.</p>
+
+          <div class="cv-status-box">
+            <p id="adminCVStatus" role="status">Checking published CV...</p>
+            <a id="adminViewCV" class="button secondary small-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              View Currently Published CV ↗
+            </a>
+          </div>
+
+          <form id="cvUploadForm" class="cv-upload-form">
+            <label for="cvFile">
+              Choose your latest CV (PDF, maximum 5 MB)
+              <input type="file" id="cvFile" accept="application/pdf,.pdf" required>
+            </label>
+
+            <button type="submit" id="uploadCVButton" class="button primary">
+              Upload &amp; Publish CV
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skillsView" class="view">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">TOOLKIT</p>
+              <h2>Manage Skills</h2>
+            </div>
+            <button class="button primary" type="button" data-open-form="skill">+ Add Skill</button>
+          </div>
+          <div id="skillsTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experienceView" class="view">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">CAREER</p>
+              <h2>Manage Experience</h2>
+            </div>
+            <button class="button primary" type="button" data-open-form="experience">+ Add Experience</button>
+          </div>
+          <div id="experienceTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-card">
+      <button id="closeModal" class="close-modal" type="button" aria-label="Close modal">×</button>
+      <div id="modalBody"></div>
     </div>
+  </div>
 
-</div>
-
-
-
-<script src="admin.js"></script>
-
+  <script src="admin.js"></script>
 </body>
-
 </html>
